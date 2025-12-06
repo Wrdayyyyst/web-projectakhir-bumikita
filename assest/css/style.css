@@ -1,0 +1,853 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+/* ------------------------- */
+/* 1. VARIABEL & RESET DASAR */
+/* ------------------------- */
+
+:root {
+    /* Warna yang lebih sesuai dengan palet desain (Hijau Tua, Teal, Putih Hijau) */
+    --color-primary: #1C4D4A; /* Hijau Tua/Deep Teal untuk teks utama & latar belakang gelap */
+    --color-secondary: #5F958F; /* Teal sedang untuk tombol & highlight */
+    --color-tertiary: #A9D1C2; /* Hijau muda untuk card/background terang */
+    --color-background-light: #F0F5F5; /* Background sangat terang */
+    --color-text-dark: #333333;
+    --color-text-light: #ffffff;
+    --font-main: 'Poppins', sans-serif;
+    --padding-page: 0 5%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+    background-color: var(--color-background-light); /* Default body background */
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-text-dark);
+    transition: color 0.3s;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px; 
+    transition: background-color 0.3s, transform 0.2s;
+    font-weight: 600;
+    background-color: var(--color-secondary);
+    color: var(--color-text-light);
+}
+
+button:hover {
+    background-color: #4a775f;
+    transform: translateY(-1px);
+}
+
+/* ------------------------------------- */
+/* 2. HEADER & NAVIGASI (Sesuai Figma) */
+/* ------------------------------------- */
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px var(--padding-page); 
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo img {
+    height: 60px; 
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    font-weight: 600;
+    color: var(--color-primary);
+    padding: 10px 0;
+}
+
+nav a:hover {
+    color: var(--color-secondary);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box input {
+    padding: 10px 40px 10px 15px; /* Padding lebih besar */
+    border: none; /* Hilangkan border */
+    border-radius: 25px; /* Radius lebih besar */
+    background-color: var(--color-background-light);
+    font-family: var(--font-main);
+    font-size: 1em;
+}
+
+.search-box span {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 15px;
+    color: var(--color-secondary);
+}
+
+.send-message-btn {
+    padding: 10px 20px;
+    border-radius: 25px; /* Tombol bulat */
+    background-color: var(--color-secondary);
+}
+
+/* ------------------------- */
+/* 3. STYLING SECTION UMUM */
+/* ------------------------- */
+
+main {
+    min-height: 70vh;
+}
+
+section {
+    padding: 80px var(--padding-page);
+}
+
+h1, h2, h3 {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 3.5em;
+    font-weight: 800;
+}
+
+h2 {
+    font-size: 2em;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+input, textarea {
+    font-family: var(--font-main);
+    font-size: 1em;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--color-tertiary); /* Border warna muda */
+    width: 100%;
+    box-sizing: border-box;
+    background-color: white; 
+}
+
+/* ------------------------------------- */
+/* 4. INDEX.PHP SPECIFIC STYLES */
+/* ------------------------------------- */
+
+.hero-section {
+    background-position: center;
+    background-size: cover;
+    background-blend-mode: multiply;
+    background-color: rgba(0, 0, 0, 0.4);
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-text-light);
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 4.5em;
+    color: var(--color-text-light);
+    line-height: 1.1;
+}
+
+.order-service-online {
+    background-color: var(--color-background-light);
+    text-align: center; 
+}
+
+.order-form-container {
+    max-width: 900px;
+    margin: 20px auto 0; 
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Shadow yang lebih kuat */
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    gap: 20px;
+}
+
+.order-form-container input {
+    flex-grow: 1;
+    max-width: 250px; 
+    border: 1px solid var(--color-tertiary);
+    background-color: var(--color-background-light);
+}
+
+.order-form-container button {
+    padding: 12px 25px;
+}
+
+.order-form-container img {
+    height: 80px;
+}
+
+.various-services {
+    text-align: center;
+}
+
+.service-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.service-cards .card {
+    width: 23%;
+    padding: 30px;
+    background-color: var(--color-tertiary);
+    border-radius: 15px;
+    min-height: 300px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.service-cards .card h3 {
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    color: var(--color-primary);
+    text-align: center;
+}
+
+.service-cards .card p {
+    text-align: center;
+    font-size: 0.9em;
+    margin-bottom: 20px; 
+    flex-grow: 1; 
+}
+
+.about-us {
+    background-color: var(--color-background-light);
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-us .text-content {
+    width: 50%;
+    padding-right: 30px;
+    border-right: 5px solid var(--color-secondary);
+}
+
+.about-us .text-content p {
+    margin: 15px 0 40px; 
+}
+
+.about-us .image-content {
+    width: 50%;
+}
+
+.image-grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 10px; 
+}
+
+.image-grid-4 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    border-radius: 8px; 
+}
+
+.home-contact-form {
+    display: flex;
+    align-items: flex-start;
+    gap: 50px;
+    background-color: white; /* Bagian ini perlu latar belakang terang */
+}
+
+.home-contact-form .map-and-illustration {
+    width: 40%;
+    text-align: center;
+    position: relative;
+    padding-top: 50px; /* Tambahan jarak di atas peta */
+}
+
+.home-contact-form .map-and-illustration img {
+    max-width: 100%;
+    height: auto;
+    display: block; 
+}
+
+.home-contact-form .form-content {
+    width: 60%;
+    padding: 40px;
+    background-color: var(--color-background-light); /* Background kontras untuk form */
+    border-radius: 10px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05); /* Bayangan dalam */
+}
+
+.home-contact-form h2 {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.home-contact-form input, .home-contact-form textarea {
+    margin-bottom: 15px;
+    background-color: white;
+    border: 1px solid var(--color-secondary);
+}
+
+
+/* ------------------------------------ */
+/* 5. PAGES SPECIFIC STYLES */
+/* ------------------------------------ */
+
+.services-page, .project-page, .blog-page {
+    background-color: var(--color-primary); /* Latar belakang gelap untuk halaman dalam */
+    min-height: 80vh;
+    padding-top: 50px;
+    text-align: center;
+    color: var(--color-text-light);
+}
+
+.services-page h1, .project-page h1, .blog-page h1 {
+    color: var(--color-text-light);
+    border-bottom: 5px solid var(--color-secondary);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* Service Page */
+.service-list {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.service-card {
+    width: 30%;
+    padding: 30px;
+    background-color: var(--color-tertiary); /* Card warna muda */
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    justify-content: space-between;
+    text-align: center; 
+    color: var(--color-primary);
+}
+
+.service-card img {
+    height: 80px;
+    margin-bottom: 20px;
+}
+
+.service-card p {
+    margin-bottom: 20px;
+    text-align: center; 
+}
+
+/* Project Page */
+.project-list {
+    padding: 50px 0;
+}
+
+.project-item-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.project-item {
+    display: flex;
+    align-items: center;
+    width: 70%;
+    background-color: var(--color-tertiary);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-left: 5px solid var(--color-secondary);
+    text-align: left;
+    color: var(--color-primary);
+}
+
+.project-item img {
+    width: 150px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-right: 20px;
+}
+
+.project-item .project-text p {
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+/* Blog Page */
+.blog-posts-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    padding-bottom: 50px;
+}
+
+.blog-post-card {
+    width: 22%; 
+    padding: 15px;
+    background-color: var(--color-tertiary);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-radius: 15px;
+    color: var(--color-primary);
+}
+
+.blog-post-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.blog-post-card p {
+    margin: 10px 0;
+    font-size: 0.9em;
+    font-weight: 600;
+    height: 40px; 
+}
+
+.pagination-dots {
+    text-align: center; 
+    margin-top: 30px;
+}
+
+.pagination-dots span {
+    display: inline-block; 
+    width: 10px; 
+    height: 10px; 
+    background-color: #ccc; 
+    border-radius: 50%; 
+    margin: 0 5px;
+}
+
+.pagination-dots .active-dot {
+    background-color: var(--color-secondary);
+}
+
+/* Contact Page (Menggunakan Background Image Penuh) */
+.contact-page {
+    /* Background diatur di div .background-illustrations */
+    background-color: var(--color-primary); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+.background-illustrations {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Di bawah form */
+}
+
+.background-illustrations img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6; /* Membuat gambar latar belakang agak transparan */
+}
+
+
+.contact-form-container {
+    position: relative;
+    z-index: 10;
+    width: 450px; 
+    max-width: 90%; 
+    padding: 40px; 
+    background-color: white; /* Background Putih Solid */
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5); /* Shadow yang sangat menonjol */
+    text-align: left; 
+}
+
+.contact-form-container h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--color-primary);
+}
+
+.contact-form-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.contact-form-container .contact-submit-btn {
+    width: 100px; /* Lebar tombol Kirim */
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: var(--color-secondary);
+}
+
+.contact-note {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: var(--color-primary); /* Teks note lebih gelap */
+}
+
+/* ------------------------------------ */
+/* 6. FOOTER */
+/* ------------------------------------ */
+
+footer {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    padding: 30px var(--padding-page);
+    text-align: center; 
+}
+
+
+/* ------------------------------------- */
+/* 7. RESPONSIVENESS (Media Queries) */
+/* ------------------------------------- */
+
+@media (max-width: 1024px) {
+    /* Tablet & Desktop Kecil */
+    
+    /* Navbar */
+    .navbar-container {
+        flex-wrap: wrap;
+        padding-bottom: 15px;
+    }
+    nav {
+        order: 2;
+        width: 100%;
+    }
+    nav ul {
+        justify-content: center;
+    }
+    .nav-right {
+        order: 1;
+    }
+    
+    /* Index */
+    .hero-content h1 {
+        font-size: 3em;
+    }
+    .service-cards {
+        flex-wrap: wrap;
+    }
+    .service-cards .card {
+        width: 45%;
+        margin-bottom: 30px;
+    }
+    .about-us, .home-contact-form {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .about-us .text-content, .about-us .image-content, 
+    .home-contact-form .map-and-illustration, .home-contact-form .form-content {
+        width: 100%;
+        padding-right: 0;
+        border-right: none;
+    }
+    .home-contact-form .map-and-illustration {
+        padding-top: 0;
+    }
+
+    /* Pages */
+    .service-list {
+        flex-wrap: wrap;
+    }
+    .service-card {
+        width: 45%;
+        margin-bottom: 30px;
+    }
+    .project-item {
+        width: 80%;
+    }
+    .blog-post-card {
+        width: 40%;
+    }
+    .contact-form-container {
+        width: 70%;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Mobile */
+    
+    section {
+        padding: 50px 3%;
+    }
+    h1 {
+        font-size: 2.5em;
+    }
+    h2 {
+        font-size: 1.5em;
+    }
+
+    /* Navbar */
+    .navbar-container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+    nav {
+        order: 2; 
+        width: 100%;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #eee;
+    }
+    nav ul {
+        justify-content: space-around;
+        gap: 10px;
+    }
+    .nav-right {
+        order: 1;
+        width: auto;
+    }
+    .search-box {
+        display: none; 
+    }
+    .send-message-btn {
+        margin-left: auto;
+    }
+    .logo {
+        margin-right: 20px;
+    }
+
+    /* Index */
+    .order-form-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .order-form-container input {
+        max-width: 100%;
+    }
+    .order-form-container img {
+        display: none;
+    }
+    .service-cards .card {
+        width: 90%;
+    }
+    .image-grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    /* Pages */
+    .service-list {
+        flex-direction: column;
+        align-items: center;
+    }
+    .service-card {
+        width: 90%;
+        color: var(--color-primary);
+    }
+    .project-item {
+        flex-direction: column;
+        width: 90%;
+        text-align: center;
+    }
+    .project-item img {
+        margin: 0 auto 15px;
+    }
+    .blog-post-card {
+        width: 90%;
+    }
+    .contact-form-container {
+        width: 90%;
+        padding: 30px;
+    }
+}
+
+/* ------------------------------------- */
+/* 8. LOGIN & SIGNUP FIXES (Tambahan) */
+/* ------------------------------------- */
+
+.login-body, .signup-body {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    font-family: var(--font-main);
+}
+
+.signup-left, .login-left {
+    width: 50%;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    position: relative;
+    text-align: center;
+}
+
+.signup-left .logo-absolute, .login-left .logo-absolute {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    height: 60px;
+    width: 60px;
+}
+
+.signup-left h2, .login-left h2 {
+    color: var(--color-primary);
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.signup-right, .login-right {
+    width: 50%;
+    background-color: var(--color-primary); /* Warna dasar hijau tua */
+    color: var(--color-text-light);
+    padding: 50px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box; /* Penting untuk mencegah overflow */
+}
+
+.login-right h1, .signup-right h1 {
+    color: var(--color-text-light);
+    font-size: 2.5em;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.signup-right p {
+    margin-bottom: 30px;
+}
+
+.social-buttons {
+    display: flex;
+    flex-wrap: wrap; /* Penting untuk responsif */
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.social-buttons button {
+    flex: 1 1 45%; /* Ambil minimal 45% lebar kontainer */
+    padding: 12px;
+    border-radius: 5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.social-buttons button img {
+    height: 20px;
+    margin-right: 10px;
+}
+
+.social-buttons .google-btn {
+    background-color: white;
+    color: var(--color-text-dark);
+}
+
+.social-buttons .facebook-btn {
+    background-color: #3b5998; /* Warna Facebook yang khas */
+    color: white;
+}
+
+/* Gaya untuk input di form login/signup */
+.login-form input, .signup-form input {
+    background-color: white;
+    border: none;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    color: var(--color-text-dark);
+}
+
+/* Label Remember Me & Terms */
+.login-form > div, .signup-form > div {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.login-form input[type="checkbox"], .signup-form input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+    /* Reset gaya input normal */
+    background-color: transparent; 
+    border: 1px solid white;
+}
+
+.login-form button[type="submit"], .signup-form button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: white;
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1.1em;
+}
+
+/* Fix responsif untuk mobile (untuk memastikan 1 kolom) */
+@media (max-width: 768px) {
+    .login-body, .signup-body {
+        flex-direction: column; 
+    }
+    .signup-left, .login-left, .signup-right, .login-right {
+        width: 100%;
+        min-height: auto;
+        padding: 40px 20px;
+    }
+    .social-buttons {
+        flex-direction: column;
+    }
+    .social-buttons button {
+        flex: 1 1 100%; 
+    }
+    .signup-right, .login-right {
+        padding: 40px 40px; 
+    }
+}
